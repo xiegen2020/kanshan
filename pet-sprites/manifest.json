@@ -1,0 +1,138 @@
+{
+ "grid": 48,
+ "maxFrames": 8,
+ "states": [
+  {
+   "name": "idle",
+   "row": 0,
+   "frames": 8,
+   "fps": 0.75
+  },
+  {
+   "name": "blink",
+   "row": 1,
+   "frames": 8,
+   "fps": 0.14
+  },
+  {
+   "name": "talking",
+   "row": 2,
+   "frames": 8,
+   "fps": 0.42
+  },
+  {
+   "name": "calling",
+   "row": 3,
+   "frames": 8,
+   "fps": 0.55
+  },
+  {
+   "name": "working",
+   "row": 4,
+   "frames": 8,
+   "fps": 0.5
+  },
+  {
+   "name": "waiting",
+   "row": 5,
+   "frames": 8,
+   "fps": 0.7
+  },
+  {
+   "name": "done",
+   "row": 6,
+   "frames": 8,
+   "fps": 0.5
+  },
+  {
+   "name": "error",
+   "row": 7,
+   "frames": 8,
+   "fps": 0.24
+  },
+  {
+   "name": "thinking",
+   "row": 8,
+   "frames": 8,
+   "fps": 0.7
+  },
+  {
+   "name": "sleepy",
+   "row": 9,
+   "frames": 8,
+   "fps": 1.0
+  },
+  {
+   "name": "sleeping",
+   "row": 10,
+   "frames": 8,
+   "fps": 1.2
+  },
+  {
+   "name": "surprised",
+   "row": 11,
+   "frames": 8,
+   "fps": 0.32
+  },
+  {
+   "name": "walking",
+   "row": 12,
+   "frames": 8,
+   "fps": 0.4
+  },
+  {
+   "name": "poke",
+   "row": 13,
+   "frames": 8,
+   "fps": 0.16
+  },
+  {
+   "name": "eat",
+   "row": 14,
+   "frames": 8,
+   "fps": 0.48
+  },
+  {
+   "name": "focus",
+   "row": 15,
+   "frames": 8,
+   "fps": 1.0
+  },
+  {
+   "name": "reading",
+   "row": 16,
+   "frames": 8,
+   "fps": 0.55
+  },
+  {
+   "name": "writing",
+   "row": 17,
+   "frames": 8,
+   "fps": 0.38
+  },
+  {
+   "name": "searching",
+   "row": 18,
+   "frames": 8,
+   "fps": 0.6
+  },
+  {
+   "name": "reminding",
+   "row": 19,
+   "frames": 8,
+   "fps": 0.6
+  },
+  {
+   "name": "celebrating",
+   "row": 20,
+   "frames": 8,
+   "fps": 0.42
+  },
+  {
+   "name": "muted",
+   "row": 21,
+   "frames": 8,
+   "fps": 0.8
+  }
+ ]
+}

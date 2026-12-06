@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1115; color: #e6e8ec;
+    font: 14px/1.6 "PingFang SC", "Microsoft YaHei", sans-serif; overflow: hidden; }
+  #bar { -webkit-app-region: drag; height: 34px; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 12px; background: #16181d; font-size: 13px; color: #9aa1ab; }
+  #bar button { -webkit-app-region: no-drag; background: #21252c; border: 0; color: #cfd4dc;
+    padding: 4px 10px; border-radius: 6px; cursor: pointer; font: inherit; }
+  #bar button:hover { background: #2c313a; }
+  #bar .actions { display: flex; gap: 6px; }
+  #log { height: calc(100% - 34px - 64px); overflow-y: auto; padding: 14px; }
+  .row { margin-bottom: 12px; }
+  .me { color: #cfd4dc; }
+  .pet-say { color: #7fd1c1; }
+  .trace { color: #6c7480; font-size: 12px; }
+  #composer { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 8px;
+    padding: 12px; background: #16181d; }
+  #input { flex: 1; resize: none; height: 40px; padding: 10px; border-radius: 8px; border: 1px solid #2a2e36;
+    background: #0f1115; color: #e6e8ec; outline: none; font: inherit; }
+  #send { padding: 0 16px; border-radius: 8px; border: 0; background: #3b82f6; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div id="bar">
+    <span>刘看山</span>
+    <div class="actions">
+      <button id="btn-voice" title="Alt+Shift+V">🎤 麦克风</button>
+      <button id="btn-sleep" title="让它睡/醒">😴 睡</button>
+      <button id="btn-quit" title="退出应用">✕ 退出</button>
+      <button id="close">收起</button>
+    </div>
+  </div>
+  <div id="log"></div>
+  <div id="composer">
+    <textarea id="input" placeholder="说点什么…（Enter 发送，Shift+Enter 换行）"></textarea>
+    <button id="send">说</button>
+  </div>
+<script>
+  const logEl = document.getElementById('log');
+  const input = document.getElementById('input');
+
+  function add(cls, text) {
+    const d = document.createElement('div');
+    d.className = 'row ' + cls;
+    d.textContent = text;
+    logEl.appendChild(d);
+    logEl.scrollTop = logEl.scrollHeight;
+    return d;
+  }
+
+  async function send() {
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    add('me', '你：' + text);
+    const pending = add('pet-say', '刘看山在想…');
+    try {
+      const res = await window.pet.submitTurn({ source: 'text', text });
+      pending.textContent = '刘看山：' + res.reply;
+      for (const t of res.toolCalls) {
+        add('trace', `· ${t.name}${t.ok ? '' : ' 失败'} ${t.ok ? '' : t.error}`);
+      }
+    } catch (e) {
+      pending.textContent = '出错了：' + (e && e.message ? e.message : String(e));
+    }
+  }
+
+  document.getElementById('send').onclick = send;
+  document.getElementById('close').onclick = () => window.pet.closeChat();
+  document.getElementById('btn-voice').onclick = () => window.pet.toggleVoice();
+  document.getElementById('btn-sleep').onclick = () => window.pet.togglePetSleep();
+  document.getElementById('btn-quit').onclick = () => window.pet.quitApp();
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+  });
+  input.focus();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kanshan-demo",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "kanshan.juehuojue.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist/cloud-web",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "AUTH_KV",
+      "id": "67be949c70c64919859ddbd14d73ebca"
+    }
+  ],
+  "vars": {
+    "ARK_MODEL": "doubao-seed-2-0-lite-260428",
+    "ARK_BASE_URL": "https://ark.cn-beijing.volces.com/api/v3",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGi10BPK4OoqDQCK",
+    "TURNSTILE_HOSTNAMES": "kanshan.juehuojue.com",
+    "DAILY_GUEST_LIMIT": "15",
+    "DAILY_USER_LIMIT": "60",
+    "DAILY_GLOBAL_LIMIT": "2000"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}
