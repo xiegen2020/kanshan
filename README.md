@@ -9,7 +9,7 @@
 |---|---|
 | **在线体验（仿真桌面版，0 秒免登免 Key）** | https://kanshan.juehuojue.com |
 | **16:9 提交封面图（1920×1080）** | [docs/screenshots/cover-16x9.png](./docs/screenshots/cover-16x9.png) |
-| **Windows 原生便携包（透明桌宠穿透）** | `[待填入 GitHub Release 链接，kanshan-offline-desktop-win-x64.zip]` |
+| **Windows 原生便携包（透明桌宠穿透）** | [GitHub Release v1.0.0（kanshan-offline-desktop-win-x64.zip）](https://github.com/xiegen2020/kanshan/releases/tag/v1.0.0) |
 | **开源代码仓库** | https://github.com/xiegen2020/kanshan |
 | **项目演示视频** | `[待填入 B 站 / 知乎想法视频链接]` |
 
